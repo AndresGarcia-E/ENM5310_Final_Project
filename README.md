@@ -38,8 +38,7 @@ notebooks/03_linear_response_beta_fuzzy.ipynb  linear response, anatomical beta,
 notebooks/04_replicates.ipynb                  5 independent noise realizations at 3% and 9% noise
 notebooks/05_paper_figures.ipynb               figures for the report
 scripts/consistency_update.py                  recomputes every number in the report from the CSVs
-results/grid_v2/                               grid outputs (CSV summaries; *.npz samples not included)
-results/replicates_v1/                         replicate outputs
+results/   created when the notebooks run      (not included; regenerate with notebooks 02–04)
 figures/                                       exploratory figures; figures/paper/ holds the report figures
 report/                                        report PDF and LaTeX source
 ```
