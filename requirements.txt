@@ -1,0 +1,4 @@
+numpy>=1.26
+matplotlib>=3.8
+arviz>=0.17
+pytest>=7.0
