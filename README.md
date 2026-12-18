@@ -62,7 +62,7 @@ report/                                        report PDF and LaTeX source
 3. Run the tests: `python -m pytest -q tests` (13 tests).
 4. Run the notebooks in order: 01, 02, 02b, 02c, 03, 04, 05. Notebooks 02 and 04 are the expensive ones (several hours on a Colab CPU); 02 saves after every configuration and can be resumed.
 
-The notebooks were run on Google Colab with the project folder on Google Drive; set the project path in the first cell if running elsewhere. All randomness is seeded.
+The notebooks were run on Google Colab with the project folder on Google Drive; set the project path in the first cell if running elsewhere. All randomness is seeded. Outputs are written to results/, which is not included in this repository.
 
 ## Data
 
