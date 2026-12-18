@@ -11,11 +11,11 @@ We compute the same Gaussian–Potts posterior with mean-field and with Gibbs sa
 
 ## Main results
 
-- Mean-field's per-pixel probabilities are nearly as accurate as Gibbs's, but it understates the posterior standard deviation of GM area by up to 59%, more at stronger coupling and higher noise. Across five independent noise realizations the ratio varies by a standard deviation of at most 0.023 within a slice.
-- 69–94% of the missing variance comes from omitted correlations between pixels.
+- Mean-field's per-pixel probabilities are nearly as accurate as Gibbs's, but it understates the posterior standard deviation of GM area by up to 59%, more at stronger coupling and higher noise. Across five independent noise realizations, the within-slice standard deviation of the ratio, averaged over slices, is 0.010–0.023.
+- Averaged over slices, 69–94% of the missing variance comes from omitted correlations between pixels.
 - Linear response (two extra mean-field runs) recovers most of it for β ≤ 1 (ratio 0.93–1.02), but becomes incomplete and unstable at strong coupling.
-- The coupling implied by the anatomy (maximum pseudo-likelihood, β̂ ≈ 1.69) is where mean-field is worst (understatement 22–56%), and slightly beyond it (β = 2.0, 9% noise) single-site Gibbs stops mixing for GM area.
-- Model error dominates: both posteriors overestimate GM area by 11–61% because partial-volume pixels have no class in the model, and no 95% interval contains the true area.
+- The coupling estimated from the phantom's anatomy (maximum pseudo-likelihood, β̂ ≈ 1.69) is where mean-field is worst (understatement 22–56%), and slightly beyond it (β = 2.0, 9% noise) single-site Gibbs fails to mix adequately for GM area within our runs.
+- Model error dominates: averaged over slices, both posteriors overestimate GM area by 11–61% (β ≤ 1.5), most likely because partial-volume pixels have no class in the model, and no nominal 95% interval contains the phantom's GM area.
 
 ## Model
 
@@ -37,9 +37,11 @@ notebooks/02c_rerun_flagged.ipynb              reruns flagged configurations wit
 notebooks/03_linear_response_beta_fuzzy.ipynb  linear response, anatomical beta, fuzzy vs. crisp areas
 notebooks/04_replicates.ipynb                  5 independent noise realizations at 3% and 9% noise
 notebooks/05_paper_figures.ipynb               figures for the report
+scripts/consistency_update.py                  recomputes every number in the report from the CSVs
 results/grid_v2/                               grid outputs (CSV summaries; *.npz samples not included)
 results/replicates_v1/                         replicate outputs
-figures/                                       report figures
+figures/                                       exploratory figures; figures/paper/ holds the report figures
+report/                                        report PDF and LaTeX source
 ```
 
 ### What `src/bayes_seg.py` contains
@@ -56,7 +58,7 @@ figures/                                       report figures
 
 ## Reproducing the results
 
-1. Install dependencies: `pip install -r requirements.txt` (Google Colab already has them except possibly ArviZ).
+1. Install dependencies: `pip install -r requirements.txt` (Google Colab already has all of them except possibly ArviZ).
 2. Download the BrainWeb data (below) into `BrainWeb_data/`.
 3. Run the tests: `python -m pytest -q tests` (13 tests).
 4. Run the notebooks in order: 01, 02, 02b, 02c, 03, 04, 05. Notebooks 02 and 04 are the expensive ones (several hours on a Colab CPU); 02 saves after every configuration and can be resumed.
